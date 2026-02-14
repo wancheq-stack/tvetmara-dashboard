@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TVETMARA Besut Skills and Talent Davelopment Dasboard (AI & Machine Learning-Enabled)</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Animasi ringkas untuk input field */
+        .input-group:focus-within label {
+            color: #2563EB;
+        }
+        .input-group:focus-within i {
+            color: #2563EB;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen w-full flex overflow-hidden">
+
+    <!-- BAHAGIAN KIRI: GAMBAR & BRANDING (Hanya nampak di skrin besar) -->
+    <div class="hidden lg:flex w-1/2 bg-blue-600 relative items-center justify-center overflow-hidden">
+        
+        <!-- Background Image (Tech/AI Vibe) -->
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" 
+             class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay">
+        
+        <!-- Overlay Content -->
+        <div class="relative z-10 text-white p-12 max-w-lg">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6">
+                <i class="ph-bold ph-brain text-2xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold mb-4 leading-tight">Revolusi Bakat TVET dengan Kuasa AI.</h1>
+            <p class="text-blue-100 text-lg leading-relaxed">
+                Platform analitik termaju untuk memacu kebolehpasaran graduan TVETMARA Besut melalui data dan kecerdasan buatan.
+            </p>
+            
+            <!-- Stats Kecil -->
+            <div class="mt-8 flex gap-6">
+                <div>
+                    <p class="text-3xl font-bold">94%</p>
+                    <p class="text-xs text-blue-200 uppercase tracking-wider">Ketepatan Ramalan</p>
+                </div>
+                <div class="w-px bg-white/30"></div>
+                <div>
+                    <p class="text-3xl font-bold">1.2k+</p>
+                    <p class="text-xs text-blue-200 uppercase tracking-wider">Profil Pelajar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Circles -->
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500 rounded-full blur-3xl opacity-30"></div>
+    </div>
+
+    <!-- BAHAGIAN KANAN: FORM LOGIN -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+        <div class="w-full max-w-md space-y-8">
+            
+            <!-- Header Form -->
+            <div class="text-center lg:text-left">
+                <!-- PADAM YANG LAMA (Ikon & Tulisan) -->
+                <!-- GANTI DENGAN LOGO DI BAWAH: -->
+                <img src="logo tvetmara besut.jpg" alt="TVETMARA Logo" class="w-96 h-auto mb-8 mx-auto lg:mx-0 object-contain">
+    
+                <h2 class="text-3xl font-bold text-slate-900">Selamat Kembali</h2>
+                <p class="text-slate-500 mt-2">Sila log masuk untuk akses papan pemuka.</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                
+                <!-- Email Input -->
+                <div class="space-y-2 input-group">
+                    <label class="text-sm font-semibold text-slate-700 transition-colors">Emel Pengguna</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="ph ph-envelope text-slate-400 text-lg transition-colors"></i>
+                        </div>
+                        <input type="email" id="emailInput" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" 
+                               placeholder="admin or student@ikmb.edu.my"
+                               value="@ikmb.edu.my">
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-2 input-group">
+                    <div class="flex justify-between">
+                        <label class="text-sm font-semibold text-slate-700 transition-colors">Kata Laluan</label>
+                        <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">Lupa kata laluan?</a>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="ph ph-lock-key text-slate-400 text-lg transition-colors"></i>
+                        </div>
+                        <input type="password" required 
+                               class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" 
+                               placeholder="••••••••"
+                               value="password123"> <!-- Auto fill untuk demo -->
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" id="loginBtn"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all transform hover:scale-[1.02]">
+                    Log Masuk Dashboard
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <p class="text-center text-sm text-slate-500">
+                Belum ada akaun? <a href="#" class="font-semibold text-blue-600 hover:text-blue-500">Hubungi IT Admin</a>
+            </p>
+
+            <!-- Demo Alert (Untuk Ahli C tunjuk kat kawan) -->
+            <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 text-xs text-blue-700 flex gap-2 items-start mt-6">
+                <i class="ph-fill ph-info mt-0.5"></i>
+                <p><strong>Demo Mode:</strong> Tekan "Log Masuk" untuk terus ke Dashboard. Tak perlu backend lagi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT: Logik Palsu untuk Login -->
+<script>
+    function handleLogin(e) {
+        e.preventDefault(); // Halang form dari refresh
+        
+        const btn = document.getElementById('loginBtn');
+        // Ambil email yang user taip tadi
+        const email = document.getElementById('emailInput').value.toLowerCase(); 
+        
+        // 1. Tukar button jadi Loading
+        btn.innerHTML = '<i class="ph ph-spinner animate-spin text-lg mr-2"></i> Memproses...';
+        btn.classList.add('opacity-75', 'cursor-not-allowed');
+        
+        // 2. Tunggu 1.5 saat (konon-konon check database)
+        setTimeout(() => {
+            
+            // 3. LOGIK PENGHALAAN (ROUTING)
+            // Jika email ada perkataan 'student' atau 'pelajar'
+            if (email.includes('student') || email.includes('pelajar')) {
+                window.location.href = 'student-dashboard.html';
+            } 
+            // Jika tidak (untuk admin/staff)
+            else {
+                window.location.href = 'staff-dashboard.html';
+            }
+
+        }, 1500);
+    }
+</script>
+</body>
+</html>
